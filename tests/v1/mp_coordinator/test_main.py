@@ -61,7 +61,7 @@ def test_main_initializes_metrics_before_serving() -> None:
         "host": config.host,
         "port": config.port,
         "log_level": "info",
-        "access_log": True,
+        "access_log": False,
         "timeout_keep_alive": config.timeout_keep_alive,
     }
 
@@ -76,6 +76,14 @@ def test_main_applies_http_logging_flags() -> None:
     _, kwargs = mock_run.call_args
     assert kwargs["log_level"] == "warning"
     assert kwargs["access_log"] is False
+
+
+def test_main_turns_access_log_on_with_flag() -> None:
+    _, config, mock_run = _serve(["--http-access-log"])
+
+    assert config.http_access_log is True
+    _, kwargs = mock_run.call_args
+    assert kwargs["access_log"] is True
 
 
 def test_main_applies_flags() -> None:

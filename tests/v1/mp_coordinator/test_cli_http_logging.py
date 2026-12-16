@@ -107,18 +107,47 @@ def _log_after_one_request(command: list[str], http_port: int, log_path: Path) -
 
 
 @pytest.mark.parametrize(
-    "build_command",
+    ("build_command", "flags", "logs_access", "logs_startup"),
     [
-        pytest.param(_coordinator_command, id="coordinator"),
-        pytest.param(_server_command, id="server"),
-    ],
-)
-@pytest.mark.parametrize(
-    ("flags", "logs_access", "logs_startup"),
-    [
-        pytest.param([], True, True, id="defaults"),
-        pytest.param(["--no-http-access-log"], False, True, id="no-access-log"),
-        pytest.param(["--http-log-level", "warning"], False, False, id="warning"),
+        # The coordinator serves the hot lookup path, so its access log is
+        # off unless asked for; the server's is on unless turned off.
+        pytest.param(_coordinator_command, [], False, True, id="coordinator-defaults"),
+        pytest.param(
+            _coordinator_command,
+            ["--http-access-log"],
+            True,
+            True,
+            id="coordinator-access-log",
+        ),
+        pytest.param(
+            _coordinator_command,
+            ["--no-http-access-log"],
+            False,
+            True,
+            id="coordinator-no-access-log",
+        ),
+        pytest.param(
+            _coordinator_command,
+            ["--http-access-log", "--http-log-level", "warning"],
+            False,
+            False,
+            id="coordinator-warning",
+        ),
+        pytest.param(_server_command, [], True, True, id="server-defaults"),
+        pytest.param(
+            _server_command,
+            ["--no-http-access-log"],
+            False,
+            True,
+            id="server-no-access-log",
+        ),
+        pytest.param(
+            _server_command,
+            ["--http-log-level", "warning"],
+            False,
+            False,
+            id="server-warning",
+        ),
     ],
 )
 def test_http_logging_flags_control_what_is_logged(

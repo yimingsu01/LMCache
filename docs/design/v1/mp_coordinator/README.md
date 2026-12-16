@@ -343,6 +343,10 @@ lmcache coordinator [--host HOST] [--port PORT] \
 
 (or, equivalently, `python -m lmcache.v1.mp_coordinator`).
 
+The per-request access log is off by default: uvicorn writes the line on the
+event loop, which costs throughput on the lookup path. `--http-access-log`
+turns it on.
+
 Configured via CLI flags only — see `MPCoordinatorConfig` in `config.py`, whose
 field defaults are the single source of truth. An unset flag keeps its default;
 there are no coordinator environment variables. Both entrypoints share one flag

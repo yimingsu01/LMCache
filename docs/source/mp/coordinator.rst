@@ -138,10 +138,13 @@ keeps the default below.
        ``critical``, ``error``, ``warning``, ``info``, ``debug`` or
        ``trace``. ``LMCACHE_LOG_LEVEL`` does not affect these loggers.
    * - ``--http-access-log`` / ``--no-http-access-log``
-     - on
-     - Log one line per HTTP request. Heartbeats, ``/metrics`` scrapes and
-       ``/directory/keys`` paging each produce a line; turning this off
-       also drops the lines for failed requests.
+     - off
+     - Log one line per HTTP request. Lookups, heartbeats, ``/metrics``
+       scrapes and ``/directory/keys`` paging each produce a line, and the
+       line is written on the event loop, so the log costs lookup
+       throughput. While it is off, a request answered with an error status
+       (4xx, 502, 503) is not logged; unhandled errors are logged either
+       way.
    * - ``--disable-metrics``
      - off
      - Skip OpenTelemetry metrics initialization. Metrics are on by default;

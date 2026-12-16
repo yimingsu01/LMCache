@@ -204,9 +204,10 @@ class CoordinatorCommand(BaseCommand):
             action=argparse.BooleanOptionalAction,
             default=None,
             help=(
-                "Log one line per HTTP request, including heartbeats and "
-                "polled endpoints such as /metrics and /directory/keys "
-                "(default: on)."
+                "Log one line per HTTP request, including lookups, "
+                "heartbeats and polled endpoints such as /metrics and "
+                "/directory/keys. The line is written on the event loop, "
+                "so it costs lookup throughput (default: off)."
             ),
         )
         parser.add_argument(

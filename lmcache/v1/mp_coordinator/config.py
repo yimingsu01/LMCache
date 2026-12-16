@@ -128,7 +128,11 @@ class MPCoordinatorConfig:
             its access log; one of ``HTTP_LOG_LEVELS``. ``LMCACHE_LOG_LEVEL``
             does not affect it.
         http_access_log: Whether the HTTP server logs one line per request,
-            including heartbeats and polled endpoints.
+            including lookups, heartbeats and polled endpoints. Off by
+            default: the line is written on the event loop, which costs
+            throughput on the lookup path. Unhandled errors are logged
+            either way; a request answered with an error status (4xx, 502,
+            503) is recorded only in this log.
     """
 
     host: str = "127.0.0.1"
@@ -154,7 +158,7 @@ class MPCoordinatorConfig:
         field(default_factory=HttpCacheEventSourceConfig)
     )
     http_log_level: str = "info"
-    http_access_log: bool = True
+    http_access_log: bool = False
 
     def __post_init__(self) -> None:
         """Validate timing parameters.

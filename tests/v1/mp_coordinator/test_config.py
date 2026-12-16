@@ -20,6 +20,10 @@ def test_defaults_are_valid() -> None:
     assert config.otlp_endpoint is None
 
 
+def test_http_access_log_is_off_by_default() -> None:
+    assert MPCoordinatorConfig().http_access_log is False
+
+
 def test_non_positive_intervals_rejected():
     with pytest.raises(ValueError):
         MPCoordinatorConfig(instance_timeout=0.0)
