@@ -1,0 +1,4 @@
+target/
+testdata/
+.git/
+*.md
