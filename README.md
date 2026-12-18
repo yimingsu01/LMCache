@@ -26,6 +26,7 @@ This prototype has one purpose: to show that the Python runtime is the root caus
 cargo test
 cargo build --release
 docker build -t rust-coordinator .
+docker build -t rust-coordinator-one-thread --build-arg RUNTIME=current .
 ```
 
 The binary reads the same flags as `lmcache coordinator` (for example `--host`, `--port`, `--checkpoint-path`, `--checkpoint-interval`, `--event-transport kafka`). It ignores a flag that it does not know, with a warning.
@@ -45,6 +46,6 @@ A stall probe writes a `STALLPROBE` JSON line to the log for each wake-up of the
 - `yimingsu01/lmcache-coordinator-perf-fix:rust-mt-05a41d6` (`COORD_RUNTIME=multi`)
 - `yimingsu01/lmcache-coordinator-perf-fix:rust-ct-05a41d6` (`COORD_RUNTIME=current`)
 
-The binary in these images is one commit older than this source. The only difference is one startup log line.
+These images were built before the last source change. That change adds the worker count to one startup log line.
 
 This prototype was written with an AI coding assistant.
